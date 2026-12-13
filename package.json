@@ -1,0 +1,72 @@
+{
+  "name": "porvenir-caja",
+  "productName": "Porvenir Caja",
+  "description": "Punto de venta de Porvenir",
+  "author": {
+    "name": "Porvenir",
+    "email": "caja@porvenir.invalid"
+  },
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite build && electron .",
+    "build": "tsc --noEmit && vite build",
+    "instalador": "npm run build && electron-builder --win",
+    "instalador:linux": "npm run build && electron-builder --linux deb --publish never"
+  },
+  "build": {
+    "appId": "cl.porvenir.caja",
+    "files": [
+      "dist/**",
+      "electron/**"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "artifactName": "Instalar Porvenir Caja.exe"
+    },
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Office",
+      "executableName": "porvenir-caja",
+      "icon": "build/icon.png",
+      "synopsis": "Caja de Porvenir",
+      "artifactName": "porvenir-caja_${version}_${arch}.deb",
+      "desktop": {
+        "entry": {
+          "Name": "Porvenir Caja",
+          "Comment": "Punto de venta de Porvenir"
+        }
+      }
+    },
+    "deb": {
+      "packageName": "porvenir-caja"
+    }
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "homepage": "https://github.com/davidriveros-coder/sistemapos"
+}

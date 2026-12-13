@@ -1,0 +1,41 @@
+# Crea el instalador para Linux Mint y lo publica en "Releases".
+name: Instalador .deb
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deb:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run instalador:linux
+      - name: Probar que instala y abre
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb ./release/*.deb
+          test -f /usr/share/applications/porvenir-caja.desktop
+          code=0
+          timeout 20 xvfb-run -a porvenir-caja || code=$?
+          # 124 = seguía abierto cuando se cumplió el tiempo.
+          test "$code" = 124
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="v$(node -p 'require("./package.json").version')"
+          if gh release view "$version" >/dev/null 2>&1; then
+            gh release upload "$version" release/*.deb --clobber
+          else
+            gh release create "$version" release/*.deb --title "Porvenir Caja $version" \
+              --notes "Descarga el archivo que termina en .deb. Instrucciones en la portada del repositorio."
+          fi

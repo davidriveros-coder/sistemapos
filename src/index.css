@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f1e8;   /* Fondo */
+  --foreground: #3a2a22;   /* Texto */
+  --accent: #c96845;       /* Acento: botones y precios */
+  --success: #78966a;      /* Solo para "Disponible" */
+
+  /* Derivados (tonos de apoyo) */
+  --accent-strong: #a9532f; /* acento oscuro: hover y texto pequeño */
+  --accent-soft: #f6dccf;   /* fondo de filtro activo, "Últimas unidades" */
+  --success-soft: #e3ecdc;  /* fondo de "Disponible" */
+  --surface: #fffcf8;       /* tarjetas */
+  --beige: #efe4d6;         /* filtros inactivos, fondo de fotos */
+  --line: #e6d9c9;          /* bordes */
+  --muted: #7b6a5f;         /* texto secundario */
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-surface: var(--surface);
+  --color-beige: var(--beige);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  /* Títulos: condensada, cercana a la del logo */
+  --font-display: "Bahnschrift", "Segoe UI", sans-serif;
+}
+html {
+  font-size: 17px;
+}
+:focus-visible {
+  outline: 4px solid var(--foreground);
+  outline-offset: 2px;
+}
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
